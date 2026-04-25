@@ -1,0 +1,284 @@
+:root {
+    --box-color: #c49f83;
+    --border-color: #54301d;
+    --text-color: #4a3b2a;
+    --cell-bg: #c6ad99;
+    --grid-size: clamp(34px, 10vw, 50px);
+    --grid-gap: clamp(6px, 2vw, 10px);
+}
+
+/* PAGE */
+body {
+    margin: 0;
+    padding: 30px 15px;
+    min-height: 100svh;
+    overflow-x: hidden;
+
+    font-family: 'Georgia', serif;
+    color: var(--text-color);
+
+  background: 
+    url("images/crossword.jpeg");
+
+  background-size: cover;
+  background-position: center;
+}
+
+/* LAYOUT */
+.container {
+    width: min(100%, 520px);
+    max-width: 520px;
+    margin: 0 auto;
+
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+/* FLOATING CARDS */
+.info-box {
+    background: var(--box-color);
+    padding: 28px;
+    border-radius: 40px;
+
+    position: relative;
+    overflow: hidden;
+
+    /* layered shadow = floating look */
+    box-shadow:
+        0 8px 20px rgba(0,0,0,0.08),
+        inset 0 0 8px rgba(255,255,255,0.6);
+}
+
+/* MUSIC DECOR */
+.info-box::before,
+.info-box::after {
+    content: "♫";
+    position: absolute;
+    font-size: 40px;
+    opacity: 0.12;
+    color: var(--text-color);
+}
+
+.info-box::before {
+    top: 10px;
+    left: 20px;
+    transform: rotate(-15deg);
+}
+
+.info-box::after {
+    bottom: 10px;
+    right: 20px;
+    transform: rotate(15deg);
+}
+
+/* TYPOGRAPHY */
+h1 {
+    font-size: 30px;
+    margin: 0;
+    font-weight: 400;
+    letter-spacing: 0.5px;
+}
+
+.subtitle {
+    font-size: 15px;
+    margin-top: 10px;
+    line-height: 1.5;
+    font-style: italic;
+    color: #6f5c47;
+}
+
+/* CROSSWORD GRID */
+.grid-container {
+    display: grid;
+
+    grid-template-columns: repeat(8, var(--grid-size));
+    grid-template-rows: repeat(8, var(--grid-size));
+
+    gap: var(--grid-gap);
+    justify-content: center;
+    width: 100%;
+    max-width: 100%;
+}
+
+/* CELLS */
+.cell {
+    width: var(--grid-size);
+    height: var(--grid-size);
+    padding: 0;
+
+    border-radius: 50%;
+    border: 2px solid var(--border-color);
+
+    background: var(--cell-bg);
+
+    text-align: center;
+    font-size: clamp(16px, 4vw, 18px);
+    font-weight: bold;
+    text-transform: uppercase;
+
+    outline: none;
+    appearance: none;
+    -webkit-appearance: none;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+
+    /* soft neumorphic feel */
+    box-shadow:
+        inset 2px 2px 4px rgba(0,0,0,0.08),
+        2px 2px 6px rgba(0,0,0,0.05);
+
+    transition: all 0.2s ease;
+}
+
+/* INTERACTION */
+.cell:focus {
+    border-color: #5a4632;
+    transform: scale(1.08);
+}
+
+/* STATES FOR VERIFIER */
+.cell.correct {
+    background-color: #e6f4ea;
+    border-color: #4caf50;
+}
+
+.cell.wrong {
+    background-color: #fdecea;
+    border-color: #e53935;
+}
+
+/* SMALL NUMBERS */
+.cell-num {
+    position: absolute;
+    top: 6px;
+    left: 10px;
+
+    font-size: 11px;
+    color: #8b7355;
+    pointer-events: none;
+}
+
+/* DEFINITIONS */
+.definitions {
+    text-align: left;
+}
+
+.definitions h2 {
+    font-size: 24px;
+    margin-bottom: 12px;
+    font-weight: 400;
+}
+
+.definitions ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.definitions li {
+    margin-bottom: 10px;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.definitions b {
+    margin-right: 6px;
+}
+
+/* BUTTON (for verifier) */
+button {
+    margin-top: 10px;
+    padding: 12px 20px;
+    min-height: 44px;
+
+    border-radius: 25px;
+    border: none;
+
+    background: var(--border-color);
+    color: white;
+
+    font-size: 14px;
+    cursor: pointer;
+    touch-action: manipulation;
+
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #8d7357;
+}
+
+#result {
+  margin-top: 15px;
+  padding: 12px;
+  border-radius: 15px;
+  backdrop-filter: blur(6px);
+  background: rgba(255,255,255,0.3);
+  color: #3a2a1a;
+}
+
+.note {
+  position: fixed;
+  bottom: -50px;
+  font-size: 24px;
+  opacity: 0.2;
+  pointer-events: none;
+  animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+  from {
+    transform: translateY(0) translateX(0);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(-120vh) translateX(40px);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 640px) {
+    body {
+        padding: 20px 12px;
+        background-position: center top;
+    }
+
+    .container {
+        gap: 24px;
+    }
+
+    .info-box {
+        padding: 22px 18px;
+        border-radius: 28px;
+    }
+
+    h1 {
+        font-size: clamp(24px, 6vw, 30px);
+    }
+
+    .subtitle,
+    .definitions li,
+    #result {
+        font-size: 15px;
+    }
+
+    button {
+        width: 100%;
+    }
+}
+
+@media (max-width: 420px) {
+    :root {
+        --grid-size: clamp(32px, 9vw, 40px);
+        --grid-gap: clamp(4px, 1.4vw, 6px);
+    }
+
+    .container {
+        gap: 18px;
+    }
+
+    .cell:focus {
+        transform: scale(1.04);
+    }
+}
